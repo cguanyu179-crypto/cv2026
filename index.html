@@ -1,231 +1,262 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" class="scroll-smooth">
+<html lang="zh-Hant">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>陳冠諭 | 個人履歷與作品集</title>
+    <title>陳冠諭 Guan-Yu Chen | 個人履歷與作品集</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
     <style>
-        body { font-family: 'Inter', 'Noto Sans TC', sans-serif; }
-        section[id] { scroll-margin-top: 5rem; }
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            background-color: #f3f4f6;
+            color: #111827;
+        }
+        .bento-card {
+            background: #ffffff;
+            border-radius: 1.5rem;
+            border: 1px solid rgba(229, 231, 235, 0.8);
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.03);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .bento-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -4px rgba(0, 0, 0, 0.06);
+        }
         @media print {
+            body { background: #ffffff !important; }
+            .bento-card { box-shadow: none !important; border: 1px solid #d1d5db !important; break-inside: avoid; }
             .no-print { display: none !important; }
-            body { background: white !important; color: black !important; }
-            .card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
+<body class="min-h-screen py-8 px-4 sm:px-6 lg:px-8">
 
-    <!-- 頂部導覽列 -->
-    <header class="sticky top-0 z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 no-print">
-        <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
-            <a href="#" class="font-bold text-lg tracking-tight text-indigo-600 dark:text-indigo-400">
-                陳冠諭 <span class="text-slate-400 font-normal text-sm">| Guan-Yu Chen</span>
-            </a>
-            <nav class="hidden sm:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
-                <a href="#about" class="hover:text-indigo-600 dark:hover:text-indigo-400">關於我</a>
-                <a href="#projects" class="hover:text-indigo-600 dark:hover:text-indigo-400">實作專案</a>
-                <a href="#skills" class="hover:text-indigo-600 dark:hover:text-indigo-400">技能與工具</a>
-                <a href="#education" class="hover:text-indigo-600 dark:hover:text-indigo-400">學歷與社團</a>
-            </nav>
-            <div class="flex items-center gap-2">
-                <button id="theme-toggle" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="切換深淺色模式">
-                    <span id="theme-icon">🌙</span>
-                </button>
-                <button onclick="window.print()" class="px-3 py-1.5 text-xs sm:text-sm font-medium bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg shadow-sm transition">
-                    列印 / PDF
-                </button>
+    <div class="max-w-5xl mx-auto space-y-5">
+
+        <!-- 頂部功能列 -->
+        <div class="flex items-center justify-between px-2 no-print">
+            <div class="flex items-center gap-2 text-sm font-medium text-gray-500">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span>2026 Portfolio & Resume</span>
             </div>
+            <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-gray-700 bg-white border border-gray-200 rounded-full hover:bg-gray-50 shadow-sm transition">
+                <span>🖨️ 列印 / 存成 PDF</span>
+            </button>
         </div>
-    </header>
 
-    <main class="max-w-4xl mx-auto px-4 py-10 space-y-12">
+        <!-- Bento Grid 主排版區 -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
 
-        <!-- 個人主視覺卡片 -->
-        <section class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200/80 dark:border-slate-800 card relative overflow-hidden">
-            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-indigo-500 via-blue-500 to-cyan-400 no-print"></div>
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-                <div class="space-y-3">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-800">
-                        <span>亞洲大學 經營管理學系｜大二學生</span>
+            <!-- 1. 主視覺個人介紹卡 (佔 8 欄) -->
+            <div class="md:col-span-8 bento-card p-7 sm:p-9 flex flex-col justify-between relative overflow-hidden">
+                <div class="space-y-4 relative z-10">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-600">
+                        <span>亞洲大學 經營管理學系</span>
                         <span>•</span>
-                        <span>學號：115031086</span>
+                        <span>大二學生</span>
                     </div>
-                    <h1 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">
-                        陳冠諭
+                    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900">
+                        嗨，我是陳冠諭 <span class="text-lg sm:text-xl font-normal text-gray-400 block sm:inline sm:ml-2">Guan-Yu Chen</span>
                     </h1>
-                    <p class="text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
-                        熱衷於將商業管理思維與 AI 工具、網頁開發及數據分析結合。喜歡透過動手實作解決問題，累積從發想、製作到上線部署的完整經驗。
+                    <p class="text-gray-600 leading-relaxed text-base">
+                        結合商管思維與數位工具的實作派學生。平時喜歡運用 AI 協作開發互動網頁、整理數據報表，並透過 GitHub 將作品部署上線，把腦中的點子變成真正能操作的網站。
                     </p>
-                    <div class="flex flex-wrap gap-3 pt-2 text-sm">
-                        <a href="mailto:cguanyu179@gmail.com" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 text-slate-700 dark:text-slate-200 transition">
-                            <span>✉️</span>
-                            <span>cguanyu179@gmail.com</span>
-                        </a>
-                        <a href="https://github.com/cguanyu179-crypto" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 text-slate-700 dark:text-slate-200 transition">
-                            <span>💻</span>
-                            <span>github.com/cguanyu179-crypto</span>
-                        </a>
-                    </div>
+                </div>
+
+                <div class="pt-6 mt-6 border-t border-gray-100 flex flex-wrap items-center gap-3">
+                    <button onclick="copyEmail()" id="copy-btn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gray-900 text-white text-sm font-medium hover:bg-gray-800 transition cursor-pointer">
+                        <span>✉️</span>
+                        <span id="email-text">cguanyu179@gmail.com</span>
+                    </button>
+                    <a href="https://github.com/cguanyu179-crypto" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gray-100 text-gray-800 text-sm font-medium hover:bg-gray-200 transition">
+                        <span>💻</span>
+                        <span>GitHub 主頁</span>
+                    </a>
                 </div>
             </div>
-        </section>
 
-        <!-- 關於我 -->
-        <section id="about" class="space-y-4">
-            <h2 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <span class="w-1.5 h-6 bg-indigo-600 rounded-full"></span>
-                <span>關於我 About Me</span>
-            </h2>
-            <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-slate-200/80 dark:border-slate-800 card text-slate-600 dark:text-slate-300 leading-relaxed space-y-3">
-                <p>
-                    目前就讀於亞洲大學經營管理學系二年級，平時除了修習商管核心課程外，也積極探索人工智慧應用、資料視覺化與前端網頁製作。
-                </p>
-                <p>
-                    我相信實作是最好的學習方式——無論是透過生成式 AI 協作開發互動式網頁、利用數據工具整理報表，或是參與電商商品上架與銷售企劃，我都享受把想法一步步實現的過程。
-                </p>
-            </div>
-        </section>
-
-        <!-- 實作與專案經歷 -->
-        <section id="projects" class="space-y-4">
-            <h2 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <span class="w-1.5 h-6 bg-indigo-600 rounded-full"></span>
-                <span>實作專案 Projects & Experience</span>
-            </h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <!-- 專案 1 -->
-                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-slate-200/80 dark:border-slate-800 card flex flex-col justify-between space-y-4">
-                    <div class="space-y-2">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-blue-50 text-blue-600 dark:bg-blue-950 dark:text-blue-300">Web & AI 應用</span>
-                            <span class="text-xs text-slate-400">2026</span>
+            <!-- 2. 學籍與基本檔案卡 (佔 4 欄) -->
+            <div class="md:col-span-4 bento-card p-7 flex flex-col justify-between bg-gradient-to-br from-slate-900 to-slate-800 text-white border-none">
+                <div class="space-y-1">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Student Profile</p>
+                    <h2 class="text-xl font-bold">學籍資訊</h2>
+                </div>
+                <div class="space-y-4 my-6">
+                    <div class="bg-white/10 rounded-xl p-3.5">
+                        <p class="text-xs text-slate-300">就讀學校與系所</p>
+                        <p class="font-semibold text-sm mt-0.5">亞洲大學 經營管理學系</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-white/10 rounded-xl p-3.5">
+                            <p class="text-xs text-slate-300">年級</p>
+                            <p class="font-semibold text-sm mt-0.5">二年級</p>
                         </div>
-                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">互動式網頁開發與 GitHub 部署</h3>
-                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                            運用 AI 輔助開發工具製作性能車款規格比較網頁與引擎聲浪互動模擬器，並透過 GitHub Pages 完成靜態網站架構與線上部署。
-                        </p>
-                    </div>
-                    <div class="flex flex-wrap gap-1.5 pt-2">
-                        <span class="text-xs px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">HTML / CSS</span>
-                        <span class="text-xs px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">GitHub Pages</span>
-                        <span class="text-xs px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">AI 協作開發</span>
-                    </div>
-                </div>
-
-                <!-- 專案 2 -->
-                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-slate-200/80 dark:border-slate-800 card flex flex-col justify-between space-y-4">
-                    <div class="space-y-2">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-emerald-50 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-300">電商實務</span>
-                            <span class="text-xs text-slate-400">2026</span>
+                        <div class="bg-white/10 rounded-xl p-3.5">
+                            <p class="text-xs text-slate-300">學號</p>
+                            <p class="font-semibold text-sm mt-0.5 font-mono">115031086</p>
                         </div>
-                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">電子商務選品與銷售企劃實作</h3>
-                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                            參與電商課程實戰專案，完成商品選品採購、賣場上架排版、社群推廣貼文設計，並成功達成首批商品 100% 完售目標。
-                        </p>
-                    </div>
-                    <div class="flex flex-wrap gap-1.5 pt-2">
-                        <span class="text-xs px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">電商營運</span>
-                        <span class="text-xs px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">社群行銷</span>
-                        <span class="text-xs px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">成本與定價</span>
                     </div>
                 </div>
+                <p class="text-xs text-slate-400">📍 台灣・台中</p>
             </div>
-        </section>
 
-        <!-- 技能與工具 -->
-        <section id="skills" class="space-y-4">
-            <h2 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <span class="w-1.5 h-6 bg-indigo-600 rounded-full"></span>
-                <span>技能與工具 Skills & Tools</span>
-            </h2>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-sm border border-slate-200/80 dark:border-slate-800 card space-y-3">
-                    <h3 class="font-bold text-slate-900 dark:text-white text-sm">文書與數據整理</h3>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="px-2.5 py-1 text-xs rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Word / PowerPoint</span>
-                        <span class="px-2.5 py-1 text-xs rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Excel 基礎與 VBA</span>
-                        <span class="px-2.5 py-1 text-xs rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Power BI 視覺化基礎</span>
-                    </div>
-                </div>
-
-                <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-sm border border-slate-200/80 dark:border-slate-800 card space-y-3">
-                    <h3 class="font-bold text-slate-900 dark:text-white text-sm">網頁與開發工具</h3>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="px-2.5 py-1 text-xs rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">HTML5 / CSS3 基礎</span>
-                        <span class="px-2.5 py-1 text-xs rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">GitHub Pages 部署</span>
-                        <span class="px-2.5 py-1 text-xs rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Google AI Studio</span>
-                    </div>
-                </div>
-
-                <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-sm border border-slate-200/80 dark:border-slate-800 card space-y-3">
-                    <h3 class="font-bold text-slate-900 dark:text-white text-sm">AI 與數位應用</h3>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="px-2.5 py-1 text-xs rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">生成式 AI 提示詞應用</span>
-                        <span class="px-2.5 py-1 text-xs rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">AI 圖像與簡報設計</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 學歷與課外活動 -->
-        <section id="education" class="space-y-4">
-            <h2 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <span class="w-1.5 h-6 bg-indigo-600 rounded-full"></span>
-                <span>學歷與課外活動 Education & Activities</span>
-            </h2>
-            <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-slate-200/80 dark:border-slate-800 card space-y-5">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-slate-100 dark:border-slate-800 pb-4">
+            <!-- 3. 實作專案展示區 (佔 12 欄，內含篩選按鈕) -->
+            <div class="md:col-span-12 bento-card p-7 sm:p-8 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
-                        <h3 class="font-bold text-slate-900 dark:text-white">亞洲大學 (Asia University)</h3>
-                        <p class="text-sm text-slate-600 dark:text-slate-400">經營管理學系｜二年級在學中</p>
+                        <h2 class="text-xl font-bold text-gray-900">實作專案與經驗</h2>
+                        <p class="text-sm text-gray-500 mt-0.5">從網頁開發到商業實務的動手做紀錄</p>
                     </div>
-                    <span class="text-xs font-semibold px-3 py-1 rounded-full bg-indigo-50 text-indigo-600 dark:bg-indigo-950 dark:text-indigo-300 w-fit">
-                        2025 – 至今
-                    </span>
+                    <!-- 分類篩選器 -->
+                    <div class="flex flex-wrap gap-2 no-print">
+                        <button onclick="filterProjects('all')" class="filter-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gray-900 text-white transition">全部</button>
+                        <button onclick="filterProjects('web')" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-600 hover:bg-gray-200 transition">網頁與 AI</button>
+                        <button onclick="filterProjects('biz')" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-600 hover:bg-gray-200 transition">商業實務</button>
+                    </div>
                 </div>
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                    <div>
-                        <h3 class="font-bold text-slate-900 dark:text-white">校內羽球社團成員</h3>
-                        <p class="text-sm text-slate-600 dark:text-slate-400">參與日常練球與校際競賽，培養團隊默契與抗壓性</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="project-grid">
+                    <!-- 專案卡片 1 -->
+                    <div class="project-item rounded-2xl p-5 bg-gray-50 border border-gray-200/70 flex flex-col justify-between space-y-4" data-category="web">
+                        <div class="space-y-2">
+                            <span class="inline-block px-2.5 py-0.5 text-xs font-semibold rounded-md bg-blue-100 text-blue-700">網頁開發</span>
+                            <h3 class="font-bold text-gray-900">性能車款規格比較網站</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed">
+                                運用 AI 輔助生成前端架構與資料庫結構，製作多品牌性能車款規格檢索與對比網頁，並部署至 GitHub Pages。
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 text-xs text-gray-500 font-medium">
+                            <span>#HTML/CSS</span>
+                            <span>#JSON</span>
+                            <span>#GitHub</span>
+                        </div>
                     </div>
-                    <span class="text-xs font-medium text-slate-400">課外活動</span>
+
+                    <!-- 專案卡片 2 -->
+                    <div class="project-item rounded-2xl p-5 bg-gray-50 border border-gray-200/70 flex flex-col justify-between space-y-4" data-category="web">
+                        <div class="space-y-2">
+                            <span class="inline-block px-2.5 py-0.5 text-xs font-semibold rounded-md bg-purple-100 text-purple-700">互動應用</span>
+                            <h3 class="font-bold text-gray-900">網頁互動音效與小遊戲實作</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed">
+                                透過 Google AI Studio 與生成式工具開發網頁互動體驗（包含汽車聲浪模擬與經典射擊遊戲網頁版），反覆測試調整操作手感。
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 text-xs text-gray-500 font-medium">
+                            <span>#AI協作</span>
+                            <span>#網頁互動</span>
+                            <span>#UI調整</span>
+                        </div>
+                    </div>
+
+                    <!-- 專案卡片 3 -->
+                    <div class="project-item rounded-2xl p-5 bg-gray-50 border border-gray-200/70 flex flex-col justify-between space-y-4" data-category="biz">
+                        <div class="space-y-2">
+                            <span class="inline-block px-2.5 py-0.5 text-xs font-semibold rounded-md bg-emerald-100 text-emerald-700">電商實務</span>
+                            <h3 class="font-bold text-gray-900">電子商務選品與銷售企劃</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed">
+                                負責商品採購選品、電商平台賣場上架、社群貼文行銷推廣與成本定價計算，達成首批商品全數完售目標。
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 text-xs text-gray-500 font-medium">
+                            <span>#電商營運</span>
+                            <span>#社群行銷</span>
+                            <span>#銷售實戰</span>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </section>
 
-    </main>
+            <!-- 4. 技能工具箱 (佔 7 欄) -->
+            <div class="md:col-span-7 bento-card p-7 space-y-5">
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">工具與技能基礎</h2>
+                    <p class="text-sm text-gray-500 mt-0.5">日常學習與專題實作接觸過的工具</p>
+                </div>
+                <div class="space-y-4">
+                    <div>
+                        <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">文書與數據分析</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-xl bg-gray-100 text-gray-800 text-xs font-medium">Word / PowerPoint</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-gray-100 text-gray-800 text-xs font-medium">Excel 基礎 & VBA</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-gray-100 text-gray-800 text-xs font-medium">Power BI 視覺化基礎</span>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">網頁與 AI 工具</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 text-xs font-medium">HTML / CSS 基礎</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 text-xs font-medium">GitHub Pages 部署</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 text-xs font-medium">Google AI Studio</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 text-xs font-medium">生成式 AI 提示詞應用</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-    <footer class="border-t border-slate-200 dark:border-slate-800 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
-        <p>© 2026 陳冠諭 (Guan-Yu Chen) • Hosted on GitHub Pages</p>
-    </footer>
+            <!-- 5. 個人特質與學習目標 (佔 5 欄) -->
+            <div class="md:col-span-5 bento-card p-7 flex flex-col justify-between bg-blue-600 text-white border-none">
+                <div class="space-y-2">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-blue-200">Mindset</p>
+                    <h2 class="text-xl font-bold">我的做事方式</h2>
+                </div>
+                <ul class="space-y-3 my-4 text-sm text-blue-50">
+                    <li class="flex items-start gap-2.5">
+                        <span class="font-bold text-white">01.</span>
+                        <span><strong>邊做邊學：</strong>遇到不會的技術或工具，透過不斷測試與微調找到最佳解法。</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="font-bold text-white">02.</span>
+                        <span><strong>重視實用：</strong>喜歡將課堂學到的商管與數據觀念，實際應用在生活與專案中。</span>
+                    </li>
+                </ul>
+                <div class="text-xs text-blue-200 pt-2 border-t border-blue-500/50">
+                    持續累積作品集中 🚀
+                </div>
+            </div>
+
+        </div>
+
+        <footer class="text-center text-xs text-gray-400 pt-4 pb-6">
+            © 2026 陳冠諭 (Guan-Yu Chen) • Built & Hosted on GitHub Pages
+        </footer>
+    </div>
 
     <script>
-        const toggleBtn = document.getElementById('theme-toggle');
-        const themeIcon = document.getElementById('theme-icon');
-        const html = document.documentElement;
+        // 一鍵複製信箱功能
+        function copyEmail() {
+            navigator.clipboard.writeText('cguanyu179@gmail.com').then(() => {
+                const textEl = document.getElementById('email-text');
+                const original = textEl.textContent;
+                textEl.textContent = '已複製信箱！';
+                setTimeout(() => {
+                    textEl.textContent = original;
+                }, 1800);
+            });
+        }
 
-        toggleBtn.addEventListener('click', () => {
-            html.classList.toggle('dark');
-            themeIcon.textContent = html.classList.contains('dark') ? '☀️' : '🌙';
-        });
+        // 專案分類篩選功能
+        function filterProjects(category) {
+            const items = document.querySelectorAll('.project-item');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-gray-900', 'text-white');
+                btn.classList.add('bg-gray-100', 'text-gray-600');
+            });
+            event.target.classList.remove('bg-gray-100', 'text-gray-600');
+            event.target.classList.add('bg-gray-900', 'text-white');
+
+            items.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
     </script>
 </body>
 </html>
