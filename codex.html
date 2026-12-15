@@ -1,1 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>Personal Resume</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
 
+        .container {
+            width: 800px;
+            margin: 30px auto;
+            background: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 15px;
+        }
+
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 20px;
+            border: 3px solid #333;
+            background-color: #eee;
+        }
+
+        .info h1 {
+            margin: 0;
+        }
+
+        .info p {
+            margin: 5px 0;
+            color: #666;
+        }
+
+        .section {
+            margin-top: 20px;
+        }
+
+        .section h2 {
+            border-left: 5px solid #333;
+            padding-left: 10px;
+            color: #333;
+        }
+
+        .section ul {
+            padding-left: 20px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 15px;
+            border: none;
+            background: #333;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #555;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Header -->
+    <div class="header">
+        <!-- 保留圓形照片位置（內嵌淺灰色佔位圖，無需外部圖片也不會破圖；日後若需放照片可改為 src="images/photo.jpg"） -->
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><rect width='120' height='120' fill='%23eeeeee'/></svg>" alt="Profile Photo" class="profile-img">
+        <div class="info">
+            <h1 id="name">陳冠諭</h1>
+            <p>Asia University Student</p>
+            <p>Student ID: 115031086</p>
+            <p>Email: cguanyu179@gmail.com</p>
+        </div>
+    </div>
+
+    <!-- About -->
+    <div class="section">
+        <h2>About Me</h2>
+        <p id="about">
+            我是一名亞洲大學學生，對人工智慧應用、數據分析與網頁開發充滿興趣，目前積極學習相關技術並實作互動網頁專案，未來希望結合經營管理專業與數位工具創造實際價值。
+        </p>
+    </div>
+
+    <!-- Skills -->
+    <div class="section">
+        <h2>Skills</h2>
+        <ul>
+            <li>基本文書與數據處理 (Word, Excel, Power BI)</li>
+            <li>HTML / CSS / JavaScript 基礎與 AI 網頁開發應用</li>
+        </ul>
+    </div>
+
+    <!-- Education -->
+    <div class="section">
+        <h2>Education</h2>
+        <ul>
+            <li>Asia University - Student (經營管理相關領域進修中)</li>
+        </ul>
+    </div>
+
+    <!-- Button -->
+    <button onclick="changeColor()">切換主題顏色</button>
+</div>
+
+<script>
+    function changeColor() {
+        const container = document.querySelector('.container');
+        if (container.style.backgroundColor === 'lightyellow') {
+            container.style.backgroundColor = 'white';
+        } else {
+            container.style.backgroundColor = 'lightyellow';
+        }
+    }
+</script>
+
+</body>
+</html>
